@@ -15,9 +15,9 @@ import Part
 
 doc = App.newDocument("Bottom_Enclosure_Generator")
 
-# 2. EXTRACTED GEOMETRY (Maintaining Exact Original Coordinates)
+# 2. EXTRACTED GEOMETRY
 
-# --- MAIN EXTERIOR & INTERNAL CAVITY ---
+# --- MAIN EXTERIOR & CENTRAL POCKET ---
 # base_box: 47mm (L) x 38mm (W) x 22mm (H). Centered on X/Y, extending down to Z=-22
 base_box_bottom = Part.makeBox(47, 38, 22, App.Vector(-23.5, -19.0, -22.0))
 
@@ -25,12 +25,12 @@ base_box_bottom = Part.makeBox(47, 38, 22, App.Vector(-23.5, -19.0, -22.0))
 pocket_bottom = Part.makeBox(31, 27.0, 18.0, App.Vector(-15.5, -13.5, -18.0))
 body = base_box_bottom.cut(pocket_bottom)
 
-# --- INTERNAL BRIDGE STRUCTURE ---
-# bridge: 31mm (L) x 10mm (W) x 18mm (H). Solid block spanning across the Y-center of the cavity
+# Sample holder in Center of Pocket
+# bridge: 31mm (L) x 10mm (W) x 18mm (H). Solid block spanning across the Y-center of the central pocket
 bridge_bottom = Part.makeBox(31.0, 10.0, 18.0, App.Vector(-15.5, -5.0, -18.0))
 body = body.fuse(bridge_bottom)
 
-# --- SUB-BORDERS AND SLOTS ---
+# Heater Holder base and Slot
 # Back border: 31x8.5x5mm base pad; Slot: 25x6.5x5mm cutout to form a step within it
 border_base_bb = Part.makeBox(31.0, 8.5, 5.0, App.Vector(-15.5, -13.5, -18.0))
 border_slot_bb = Part.makeBox(25.0, 6.5, 5.0, App.Vector(-12.5, -12.5, -18.0))
@@ -41,7 +41,12 @@ border_base_bf = Part.makeBox(31.0, 8.5, 5.0, App.Vector(-15.5, 5.0, -18.0))
 border_slot_bf = Part.makeBox(25.0, 6.5, 5.0, App.Vector(-12.5, 6.0, -18.0))
 body = body.fuse(border_base_bf.cut(border_slot_bf))
 
-# --- VERTICAL WIRE CHANNELS ---
+# --- Heater Wire Holes ---
+
+"""
+
+
+"""
 # 4 corner channels: Radius=1mm, Length=22mm, extruded downwards (0,0,-1 vector)
 wire_hole_BL_bot = Part.makeCylinder(1, 22, App.Vector(-13.75, -9.25, 0.0), App.Vector(0, 0, -1))
 wire_hole_BR_bot = Part.makeCylinder(1, 22, App.Vector(13.75, -9.25, 0.0), App.Vector(0, 0, -1))
@@ -49,7 +54,7 @@ wire_hole_FL_bot = Part.makeCylinder(1, 22, App.Vector(-13.75, 9.25, 0.0), App.V
 wire_hole_FR_bot = Part.makeCylinder(1, 22, App.Vector(13.75, 9.25, 0.0), App.Vector(0, 0, -1))
 body = body.cut(wire_hole_BL_bot).cut(wire_hole_BR_bot).cut(wire_hole_FL_bot).cut(wire_hole_FR_bot)
 
-# --- SYMMETRIC CORE CUTOUTS ---
+# --- Quartz Slots ---
 # cut_mid: Radius=14mm, Extrusion Depth=8mm (along Y-axis) for main optical pathway
 cut_mid = Part.makeCylinder(14, 8, App.Vector(0, -4.0, 0.0), App.Vector(0, 1, 0))
 
@@ -65,7 +70,7 @@ for y in y_positions:
     s_cyl = Part.makeCylinder(7.6, 1.0, App.Vector(0, y, 0.0), App.Vector(0, 1, 0))
     body = body.cut(s_cyl)
 
-# --- OPTICAL BORE HOLES ---
+# --- Beamline BORE HOLES ---
 # hole_left: Standard Radius=2.0mm straight bore
 hole_left = Part.makeCylinder(2.0, 19, App.Vector(0, -19.0, -0.8), App.Vector(0, 1, 0))
 
