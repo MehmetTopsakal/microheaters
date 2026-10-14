@@ -1,0 +1,92 @@
+%\documentclass[10pt,twocolumn]{article}
+
+\documentclass{article}
+% Langue et encodage
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{booktabs} 
+\usepackage{float}
+\usepackage{multirow} 
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{array,tabularx}
+\titlelabel{\thetitle.\quad}
+\definecolor{blue}{HTML}{2197ff}
+\colorlet{rowblue}{blue!8!white}  
+\usepackage{booktabs}
+\definecolor{rowgray}{gray}{0.95}
+% Mise en page
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{authblk}
+% Pour les mathématiques
+\usepackage{amsmath, amssymb}
+
+% Figures et graphiques
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algpseudocode}
+\usepackage{adjustbox}
+
+\usepackage[sorting=none, style=numeric-comp]{biblatex}
+\addbibresource{references.bib}
+% Hyperliens
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+}
+\usepackage{comment}
+\definecolor{mitred_base}{cmyk}{0.24, 1.0, 0.78, 0.17}
+\colorlet{mitred}{mitred_base!60}
+\definecolor{mygray_base}{gray}{0.4} % gris moyen (0 = noir, 1 = blanc)
+\colorlet{mygray}{mygray_base!20}  % 50% gris + 50% blanc
+
+
+\title{
+  \rule{\linewidth}{1pt} \\[0.5ex]
+  \textbf{\bfseries Effects of processing technique on microstructural evolution of U–Zr alloy: A combined XRD and SEM analysis}
+  \rule{\linewidth}{1pt}
+}
+
+\author[1*]{Anthony Albert Harrup}
+\author[1, 2*]{Mathias Boulanger}
+\author[1,]{Sarah Cole}
+\author[3]{Mehmet Topsakal}
+\author[4]{Tiankai Yao}
+\author[1, 5]{Ericmoore Jossou}
+%\affil[1]{Massachusetts Institute of Technology}
+\affil[1]{Department Nuclear Science and Engineering, Massachusetts Institute of Technology, 77 Massachusetts Ave, Cambridge, 02139, Massachusetts, United States}
+\affil[2]{École Polytechnique de Bruxelles, Université Libre de Bruxelles, 50 Franklin Roosevelt Ave, 1050, Bruxelles, Belgium}
+\affil[3]{Brookhaven National Laboratory, Upton, 11980, NewYork, United States}
+\affil[4]{Idaho National Laboratory, Idaho Falls, 83415, Idaho, United States}
+\affil[5]{Electrical Engineering and Computer Science Department, Massachusetts Institute of Technology77 Massachusetts Ave, Cambridge, 02139, Massachusetts, United States}
+
+\affil[*]{Equal contribution}
+\date{\today}
+
+\begin{document}
+
+
+\maketitle
+
+
+\section{The XRD series and averaged results}
+
+%How does the (110), (021), (002) evolve with processing methods. Clearly, (002) peak is suppressed in the extruded and quenched samples. This is not well resolved in here S. Irukuvarghula given the signal to noise ratio. 
+
+%images/Figure1-2.pdf
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.84\linewidth]{images/average_final.png}
+    \caption{X-ray diffraction patterns for annealed (A), extruded (E), highly enriched (H), and quenched U-10Zr samples. Each subplot shows individual sample spectra and their corresponding averaged pattern. }
+    \label{fig:averaged}
+\end{figure*}
+
+
+\end{document}
