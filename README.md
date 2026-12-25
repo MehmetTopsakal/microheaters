@@ -1,4 +1,9 @@
-# Compact microheaters for in situ X-ray diffraction at NSLS-II
+# Compact microheaters for high-temperature nuclear materials research at NSLS-II
+
+
+[![Opening slide of the video: the manuscript title and authors beside a 3D view of the heater](thumbnail.jpg)](https://youtu.be/SD4JK1kXGB8)
+
+**[Watch the video on YouTube](https://youtu.be/SD4JK1kXGB8)**
 
 This repository contains the editable FreeCAD design, STEP models, and synchrotron diffraction data accompanying the manuscript *AI-assisted development of agent-ready, compact heaters for high-temperature nuclear materials research at NSLS-II* by Noah Berlin and Mehmet Topsakal.
 
@@ -39,6 +44,15 @@ jupyter lab _plotter.ipynb
 
 Run the cells in order with NumPy, Matplotlib, xarray, a NetCDF backend such as netCDF4, and tqdm installed. The room-temperature refinement notebook additionally uses easyXRD, GSAS-II, pyFAI, Fabio, tifffile, and pandas.
 
-## License
 
+
+## Acknowledgements
+This work is supported by the DOE, Office of Nuclear Energy, under DOE Idaho Operations Office Contract DE-AC07-05ID14517, as part of a Nuclear Science User Facilities Instrument Scientist Support project. This research used resources at 28-ID-2 (XPD) beamline of the National Synchrotron Light Source II, a U.S. Department of Energy (DOE) Office of Science User Facility operated for the DOE Office of Science by Brookhaven National Laboratory under Contract No. DE-SC0012704. Noah Berlin was supported in part by the U.S. Department of Energy, Office of Science, Office of Workforce Development for Teachers and Scientists (WDTS) under the Science Undergraduate Laboratory Internships Program (SULI). We acknowledge Brenden Heidrich, Collin Knight, Jeff Giglio (NSUF). We also thank Jianming Bai, Sanjit Ghose, and Hui Zhong (NSLS-II) for fruitful discussions.
+
+## Contributors
+
+Noah Berlin significantly contributed to this study while he was a Science Undergraduate Laboratory Internships Program (SULI) intern at BNL in Summer 2026. Here is a link to his LinkedIn profile (https://www.linkedin.com/in/noah-berlin/).
+
+## License
 Released under the [BSD 3-Clause License](LICENSE).
+
